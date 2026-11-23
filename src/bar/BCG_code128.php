@@ -252,16 +252,19 @@ final class BCG_code128 extends BCG_Barcode1D
             $seq = $this->getSequence($text, $currentMode);
             $this->text = $text;
         } else {
-            reset($text);
-            while (list($key1, $val1) = each($text)) {            // We take each value
+            $keys = array_keys($text);
+            $total = count($keys);
+            for ($idx = 0; $idx < $total; $idx++) {               // We take each value
+                $val1 = $text[$keys[$idx]];
                 if (!is_array($val1)) {                    // This is not a table
                     if (is_string($val1)) {                // If it's a string, parse as unknown
                         $seq .= $this->getSequence($val1, $currentMode);
                         $this->text .= $val1;
                     } else {
                         // it's the case of "array(ENCODING, 'text')"
-                        // We got ENCODING in $val1, calling 'each' again will get 'text' in $val2
-                        list($key2, $val2) = each($text);
+                        // We got ENCODING in $val1, 再取下一个元素作为 text
+                        $idx++;
+                        $val2 = ($idx < $total) ? $text[$keys[$idx]] : '';
                         $seq .= $this->{'setParse' . $this->METHOD[$val1]}($val2, $currentMode);
                         $this->text .= $val2;
                     }

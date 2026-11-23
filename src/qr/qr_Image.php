@@ -52,7 +52,6 @@ class qr_Image extends BaseGD
 
         //把刚才生成的二维码放大，并放到实际大小的二维码上去
         \imagecopyresampled($base_im, $resource_im, 0, 0, 0, 0, $width, $height, $imgW, $imgH);
-        \imagedestroy($resource_im);
 
 
         //用图片做前景色
@@ -64,14 +63,12 @@ class qr_Image extends BaseGD
 
             //原图写入临时容器，缩放
             \imagecopyresampled($IM, $PM, 0, 0, 0, 0, $width, $height, $info[0], $info[1]);
-            \imagedestroy($PM);
 
             //然后把前面生成的二维码，前景色部分扣掉
             \imagecolortransparent($base_im, $qrColor);
 
             //最后把扣掉的二维码合并到图片的容器里
             \imagecopyresampled($IM, $base_im, 0, 0, 0, 0, $width, $height, $width, $height);
-            \imagedestroy($base_im);
             $base_im = $IM;
         }
 
@@ -111,9 +108,6 @@ class qr_Image extends BaseGD
             \imagecopyresampled($base_im, $logoIM, $logoXY, $logoXY, 0, 0, $logoWH, $logoWH, $logoWidth, $logoWidth);
 
 
-            \imagedestroy($logoIM);
-            \imagedestroy($filter);
-            \imagedestroy($bgIM);
         }
 
         //加底图

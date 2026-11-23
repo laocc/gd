@@ -180,7 +180,6 @@ class Gd
             'quality' => self::Quality,
         ];
         self::draw($newIM, $option);
-        imagedestroy($oldIM);
         return true;
     }
 
@@ -443,7 +442,6 @@ class Gd
             imagepng($im);
             $data = ob_get_contents();
             ob_end_clean();
-            imagedestroy($im);
             if (!empty($data)) {
                 return base64_encode($data);
             } else {
@@ -482,7 +480,6 @@ class Gd
                     imagegd2($im);
             }
         }
-        imagedestroy($im);
         return true;
     }
 

@@ -161,7 +161,6 @@ class BaseGD
             ob_end_clean();
         }
 
-        imagedestroy($im);
         if (empty($data)) return null;
         return base64_encode($data);
 

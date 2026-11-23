@@ -252,7 +252,6 @@ class Thumbnail extends BaseGD
         }
 
         $this->draw($newIM, trim($option['ext'], '.'), $file);
-        imagedestroy($oldIM);
         return '';
     }
 

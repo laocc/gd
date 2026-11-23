@@ -27,7 +27,6 @@ class Image extends BaseGD
                         intval($obj['x']), intval($obj['y']), 0, 0,
                         intval($obj['width']), intval($obj['height']),
                         intval($obj['width']), intval($obj['height']));
-                    \imagedestroy($bgIM);
                     break;
                 case 'image':
                     $info = \getimagesize($obj['file']);
@@ -36,7 +35,6 @@ class Image extends BaseGD
                         intval($obj['x']), intval($obj['y']), 0, 0,
                         intval($obj['width']), intval($obj['height']),
                         intval($info[0]), intval($info[1]));
-                    \imagedestroy($logoIM);
 
                     break;
                 case 'text':
@@ -56,7 +54,6 @@ class Image extends BaseGD
                         intval($obj['x']), intval($obj['y']), -1, -1,
                         intval($obj['width']), intval($obj['height']),
                         intval($obj['width'] + 2), intval($obj['height'] + 2));
-                    \imagedestroy($tIM);
                     break;
                 case 'qr':
                     $qr = new QrCode();
@@ -67,7 +64,6 @@ class Image extends BaseGD
                         intval($obj['x']), intval($obj['y']), 0, 0,
                         intval($obj['width']), intval($obj['height']),
                         intval($obj['width']), intval($obj['height']));
-                    \imagedestroy($qIM);
                     break;
                 default:
             }

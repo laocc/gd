@@ -84,7 +84,6 @@ class Image
         ];
 
         $gd = Gd::draw($IM, $option);
-        imagedestroy($PM);
         clearstatcache();
         if ($option['save'] === 3) return $gd;
         return 2;
@@ -147,7 +146,6 @@ class Image
         ];
 
         Gd::draw($IM, $option);
-        imagedestroy($PM);
         clearstatcache();
         return true;
     }
@@ -489,7 +487,6 @@ class Image
             'quality' => self::Quality,
         ];
         Gd::draw($newIM, $option);
-        imagedestroy($oldIM);
         return true;
     }
 
