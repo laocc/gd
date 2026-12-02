@@ -51,9 +51,9 @@ class Text extends BaseGD
             $color = $this->createColor($im, $txt['color']);
 
             $font = $txt['font'];
-            if (!$font) $font = _FONT_ROOT . "/fonts/simkai.ttf";
+            if (!$font) $font = dirname(__DIR__) . "/fonts/simkai.ttf";
             else if ($font[0] !== '/') $font = _FONT_ROOT . "/fonts/{$font}.ttf";
-            if (!is_readable($font)) $font = _FONT_ROOT . "/fonts/simkai.ttf";
+            if (!is_readable($font)) $font = dirname(__DIR__) . "/fonts/simkai.ttf";
 
             if ($txt['x'] === null) $txt['x'] = $txt['size'] * ($txt['percent'] - 1);
             if ($txt['y'] === null) $txt['y'] = $txt['size'];
