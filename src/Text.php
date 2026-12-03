@@ -7,6 +7,31 @@ class Text extends BaseGD
     const Quality = 80;    //JPG默认质量，对所有方法都有效
 
     /**
+     * 计算文字位置
+     * @param $iw
+     * @param $ih
+     * @param $size
+     * @param $font
+     * @param $txt
+     * @return array
+     */
+    private static function get_text_xy($iw, $ih, &$size, $font, $txt)
+    {
+        $temp = imagettfbbox(ceil($size), 0, $font, $txt);//取得使用 TrueType 字体的文本的范围
+        var_dump($temp);
+        $w = ($temp[2] - $temp[0]);//文字宽
+        $h = ($temp[1] - $temp[7]); //文字高
+        unset($temp);
+        if ($w * 1.1 > $iw) {
+            $size -= 2;
+            return self::get_text_xy($iw, $ih, $size, $font, $txt);
+        }
+        $x = ($iw - $w) / 2;
+        $y = $ih - ($ih - $h) / 2 - 10;
+        return [$x, $y];
+    }
+
+    /**
      * 写文字到图片，这不是写文字水印，是直接将几个字生成一个图片
      *
      * @param array $text
@@ -51,16 +76,21 @@ class Text extends BaseGD
             $color = $this->createColor($im, $txt['color']);
 
             $font = $txt['font'];
-            if (!$font) $font = dirname(__DIR__) . "/fonts/simkai.ttf";
+            if (!$font) $font = dirname(__DIR__) . "/font/simkai.ttf";
             else if ($font[0] !== '/') $font = _FONT_ROOT . "/fonts/{$font}.ttf";
-            if (!is_readable($font)) $font = dirname(__DIR__) . "/fonts/simkai.ttf";
+            if (!is_readable($font)) $font = dirname(__DIR__) . "/font/simkai.ttf";
 
             if ($txt['x'] === null) $txt['x'] = $txt['size'] * ($txt['percent'] - 1);
             if ($txt['y'] === null) $txt['y'] = $txt['size'];
             if ($txt['block']) {
                 $temp = \imagettfbbox(ceil($txt['size']), $txt['angle'], $font, $txt['text']);//取得使用 TrueType 字体的文本的范围
-                $option['width'] = ($temp[2] - $temp[0]);//文字宽
-                $option['height'] = ($temp[1] - $temp[7]); //文字高
+                if (!$temp) {
+                    $option['width'] = 20;//文字宽
+                    $option['height'] = 50; //文字高
+                } else {
+                    $option['width'] = ($temp[2] - $temp[0]);//文字宽
+                    $option['height'] = ($temp[1] - $temp[7]); //文字高
+                }
 
                 \imagettftext($im,
                     $txt['size'],
@@ -97,32 +127,6 @@ class Text extends BaseGD
         if ($option['save'] & 4) return $pic;
 
         return $file;
-    }
-
-
-    /**
-     * 计算文字位置
-     * @param $iw
-     * @param $ih
-     * @param $size
-     * @param $font
-     * @param $txt
-     * @return array
-     */
-    private static function get_text_xy($iw, $ih, &$size, $font, $txt)
-    {
-        $temp = imagettfbbox(ceil($size), 0, $font, $txt);//取得使用 TrueType 字体的文本的范围
-        var_dump($temp);
-        $w = ($temp[2] - $temp[0]);//文字宽
-        $h = ($temp[1] - $temp[7]); //文字高
-        unset($temp);
-        if ($w * 1.1 > $iw) {
-            $size -= 2;
-            return self::get_text_xy($iw, $ih, $size, $font, $txt);
-        }
-        $x = ($iw - $w) / 2;
-        $y = $ih - ($ih - $h) / 2 - 10;
-        return [$x, $y];
     }
 
 }
